@@ -13,8 +13,8 @@ struct CardView: View, RenderableSetCard {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 12)
-                .stroke(lineWidth: 2)
-                .foregroundStyle(.blue)
+                .stroke(.blue, lineWidth: 2)
+                .fill(card.isSelected ? .yellow.opacity(0.4) : .white)
             VStack(spacing: 20) {
                 ForEach(0..<renderFrequency(), id: \.self) { _ in
                     renderShape()
@@ -74,12 +74,6 @@ protocol RenderableSetCard {
     func renderFrequency() -> Int
 }
 
-
-
-#Preview("Single Oval Card") {
-    return CardView(card: SetCard(color: .red, shape: .oval, frequency: .one, shade: .open))
-}
-
 #Preview("Test multiple card types") {
     let cards = [
     SetCard(color: .red, shape: .oval, frequency: .one, shade: .open),
@@ -91,4 +85,8 @@ protocol RenderableSetCard {
             CardView(card: card)
         }
     }
+}
+
+#Preview("Selected Card") {
+    return CardView(card: SetCard(color: .red, shape: .oval, frequency: .one, shade: .open, isSelected: true))
 }
