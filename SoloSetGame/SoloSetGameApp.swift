@@ -13,7 +13,7 @@ struct SoloSetGameApp: App {
     
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SoloSetGameView(soloSetGame: game)
         }
     }
 }

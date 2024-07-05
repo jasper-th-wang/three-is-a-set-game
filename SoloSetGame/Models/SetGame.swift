@@ -10,23 +10,26 @@ import Foundation
 struct SetGame {
     private static let INITIAL_NUMBER_OF_CARDS: Int = 12
 
-    private var dealtCards: [SetCard]
+    private(set) var dealtCards: [SetCard]
     private var deck: [SetCard]
+    var numberOfCardsInDeck: Int {
+        deck.count
+    }
     
     init() {
         deck = SetGame.generateNewDeck()
         dealtCards = []
-        print("Dealt Cards: \(dealtCards)")
+//        print("Dealt Cards: \(dealtCards)")
         dealFromDeck(numberOfCards: SetGame.INITIAL_NUMBER_OF_CARDS)
-        print("Deck: \(deck)")
-        print(deck.count)
-        print("Dealt Cards: \(dealtCards)")
-        print(dealtCards.count)
+//        print("Deck: \(deck)")
+//        print(deck.count)
+//        print("Dealt Cards: \(dealtCards)")
+//        print(dealtCards.count)
     }
     
     static func generateNewDeck() -> [SetCard] {
         return SetCard.generatePermutations().map { permutation in
-            SetCard(color: permutation.0, shape: permutation.1, number: permutation.2, shade: permutation.3)
+            SetCard(color: permutation.0, shape: permutation.1, frequency: permutation.2, shade: permutation.3)
         }.shuffled()
     }
     

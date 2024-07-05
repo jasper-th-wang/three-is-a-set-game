@@ -17,5 +17,15 @@ class SoloSetGame: ObservableObject {
     init() {
         game = SoloSetGame.createSetGame()
     }
+    
+    // INTENT:
+    func getDealtCards() -> [SetCard] {
+        return game.dealtCards
+    }
+    
+    func getNumberOfCardsInDeck() -> Int {
+        return game.numberOfCardsInDeck
+    }
+    
 
 }
