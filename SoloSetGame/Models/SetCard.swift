@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct SetCard: Identifiable, CustomDebugStringConvertible {
+struct SetCard: Equatable, Identifiable, CustomDebugStringConvertible {
     let id = UUID()
     
     let color: Color

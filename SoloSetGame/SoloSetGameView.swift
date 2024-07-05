@@ -14,6 +14,9 @@ struct SoloSetGameView: View {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))]) {
                 ForEach(soloSetGame.dealtCards) { card in
                     CardView(card: card)
+                        .onTapGesture {
+                            soloSetGame.chooseCard(card)
+                        }
                 }
             }
             HStack {

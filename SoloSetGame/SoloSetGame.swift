@@ -26,5 +26,9 @@ class SoloSetGame: ObservableObject {
         return game.numberOfCardsInDeck
     }
     
+    func chooseCard(_ card: SetCard) -> Void {
+        game.chooseCard(card)
+    }
+    
 
 }
