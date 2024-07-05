@@ -11,17 +11,9 @@ struct SoloSetGameView: View {
     @ObservedObject var soloSetGame: SoloSetGame
     var body: some View {
         VStack {
-            ForEach(soloSetGame.getDealtCards()) { card in
-                ZStack {
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(lineWidth: 2)
-                    .foregroundColor(.blue)
-                    HStack {
-                        Text(card.color.rawValue)
-                        Text(card.shape.rawValue)
-                        Text(String(card.frequency.rawValue))
-                        Text(card.shade.rawValue)
-                    }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))]) {
+                ForEach(soloSetGame.dealtCards) { card in
+                    CardView(card: card)
                 }
             }
             HStack {
@@ -31,6 +23,9 @@ struct SoloSetGameView: View {
         .padding()
     }
 }
+
+
+
 
 #Preview {
     SoloSetGameView(soloSetGame: SoloSetGame())

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		EC462B602C38A6F800F3A676 /* Oval.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC462B5F2C38A6F800F3A676 /* Oval.swift */; };
+		EC462B622C38A71700F3A676 /* Diamond.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC462B612C38A71700F3A676 /* Diamond.swift */; };
 		EC6F23C52C37616C00412113 /* SoloSetGameApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6F23C42C37616C00412113 /* SoloSetGameApp.swift */; };
 		EC6F23C72C37616C00412113 /* SoloSetGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6F23C62C37616C00412113 /* SoloSetGameView.swift */; };
 		EC6F23C92C37616D00412113 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EC6F23C82C37616D00412113 /* Assets.xcassets */; };
@@ -15,9 +17,12 @@
 		EC6F23D62C37628B00412113 /* SetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6F23D52C37628B00412113 /* SetCard.swift */; };
 		ECBC5AEC2C386CCD005704B0 /* SoloSetGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC5AEB2C386CCD005704B0 /* SoloSetGame.swift */; };
 		ECBC5AEE2C386CEF005704B0 /* SetTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC5AED2C386CEF005704B0 /* SetTheme.swift */; };
+		ECBC5AF02C389847005704B0 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC5AEF2C389847005704B0 /* CardView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		EC462B5F2C38A6F800F3A676 /* Oval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Oval.swift; sourceTree = "<group>"; };
+		EC462B612C38A71700F3A676 /* Diamond.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diamond.swift; sourceTree = "<group>"; };
 		EC6F23C12C37616C00412113 /* SoloSetGame.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SoloSetGame.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC6F23C42C37616C00412113 /* SoloSetGameApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloSetGameApp.swift; sourceTree = "<group>"; };
 		EC6F23C62C37616C00412113 /* SoloSetGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloSetGameView.swift; sourceTree = "<group>"; };
@@ -27,6 +32,7 @@
 		EC6F23D52C37628B00412113 /* SetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetCard.swift; sourceTree = "<group>"; };
 		ECBC5AEB2C386CCD005704B0 /* SoloSetGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloSetGame.swift; sourceTree = "<group>"; };
 		ECBC5AED2C386CEF005704B0 /* SetTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetTheme.swift; sourceTree = "<group>"; };
+		ECBC5AEF2C389847005704B0 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -40,6 +46,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		EC462B5E2C38A6D600F3A676 /* Shapes */ = {
+			isa = PBXGroup;
+			children = (
+				EC462B5F2C38A6F800F3A676 /* Oval.swift */,
+				EC462B612C38A71700F3A676 /* Diamond.swift */,
+			);
+			path = Shapes;
+			sourceTree = "<group>";
+		};
 		EC6F23B82C37616C00412113 = {
 			isa = PBXGroup;
 			children = (
@@ -59,10 +74,12 @@
 		EC6F23C32C37616C00412113 /* SoloSetGame */ = {
 			isa = PBXGroup;
 			children = (
+				EC462B5E2C38A6D600F3A676 /* Shapes */,
 				EC6F23D22C37619400412113 /* Models */,
 				EC6F23C42C37616C00412113 /* SoloSetGameApp.swift */,
 				ECBC5AEB2C386CCD005704B0 /* SoloSetGame.swift */,
 				EC6F23C62C37616C00412113 /* SoloSetGameView.swift */,
+				ECBC5AEF2C389847005704B0 /* CardView.swift */,
 				EC6F23C82C37616D00412113 /* Assets.xcassets */,
 				EC6F23CA2C37616D00412113 /* Preview Content */,
 			);
@@ -157,12 +174,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ECBC5AF02C389847005704B0 /* CardView.swift in Sources */,
 				ECBC5AEC2C386CCD005704B0 /* SoloSetGame.swift in Sources */,
 				EC6F23C72C37616C00412113 /* SoloSetGameView.swift in Sources */,
 				ECBC5AEE2C386CEF005704B0 /* SetTheme.swift in Sources */,
 				EC6F23C52C37616C00412113 /* SoloSetGameApp.swift in Sources */,
 				EC6F23D62C37628B00412113 /* SetCard.swift in Sources */,
+				EC462B622C38A71700F3A676 /* Diamond.swift in Sources */,
 				EC6F23D42C3761A500412113 /* SetGame.swift in Sources */,
+				EC462B602C38A6F800F3A676 /* Oval.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

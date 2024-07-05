@@ -24,7 +24,7 @@ struct SetCard: Identifiable, CustomDebugStringConvertible {
     }
 
     enum Shape: String, CaseIterable {
-        case diamond, squiggle, oval
+        case diamond, rectangle, oval
     }
 
     enum Frequency: Int, CaseIterable {

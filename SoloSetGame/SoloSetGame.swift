@@ -9,6 +9,9 @@ import Foundation
 
 class SoloSetGame: ObservableObject {
     @Published private var game: SetGame
+    var dealtCards: [SetCard] {
+        game.dealtCards
+    }
     
     private static func createSetGame() -> SetGame {
         return SetGame()
@@ -19,10 +22,6 @@ class SoloSetGame: ObservableObject {
     }
     
     // INTENT:
-    func getDealtCards() -> [SetCard] {
-        return game.dealtCards
-    }
-    
     func getNumberOfCardsInDeck() -> Int {
         return game.numberOfCardsInDeck
     }

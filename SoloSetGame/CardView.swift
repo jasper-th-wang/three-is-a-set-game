@@ -1,0 +1,94 @@
+//
+//  CardView.swift
+//  SoloSetGame
+//
+//  Created by Jasper Wang on 2024-07-05.
+//
+
+import SwiftUI
+
+struct CardView: View, RenderableSetCard {
+    let card: SetCard
+    
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(lineWidth: 2)
+                .foregroundStyle(.blue)
+            VStack(spacing: 20) {
+                ForEach(0..<renderFrequency(), id: \.self) { _ in
+                    renderShape()
+                        .fill(renderColor().opacity(renderShadeAsOpacity()))
+                        .stroke(renderColor(), lineWidth: 10)
+                        .aspectRatio(2, contentMode: .fit)
+                }
+            }
+            .padding(30)
+        }
+        .aspectRatio(2/3, contentMode: .fit)
+    }
+    
+    func renderShape() -> AnyShape {
+        switch card.shape {
+        case .diamond:
+            return AnyShape(Diamond())
+        case .rectangle:
+            return AnyShape(Rectangle())
+        case .oval:
+            return AnyShape(Oval())
+        }
+    }
+    
+    func renderColor() -> Color {
+        switch card.color {
+        case .red:
+            return Color.red
+        case .blue:
+            return Color.blue
+        case .green:
+            return Color.green
+        }
+    }
+    
+    func renderShadeAsOpacity() -> CGFloat {
+        switch card.shade {
+        case .open:
+            return 0
+        case .solid:
+            return 1
+        case .striped:
+            return 0.5
+        }
+    }
+    
+    func renderFrequency() -> Int {
+        return card.frequency.rawValue
+    }
+    
+}
+
+protocol RenderableSetCard {
+    func renderShape() -> AnyShape
+    func renderColor() -> Color
+    func renderShadeAsOpacity() -> CGFloat
+    func renderFrequency() -> Int
+}
+
+
+
+#Preview("Single Oval Card") {
+    return CardView(card: SetCard(color: .red, shape: .oval, frequency: .one, shade: .open))
+}
+
+#Preview("Test multiple card types") {
+    let cards = [
+    SetCard(color: .red, shape: .oval, frequency: .one, shade: .open),
+    SetCard(color: .green, shape: .diamond, frequency: .two, shade: .solid),
+    SetCard(color: .blue, shape: .rectangle, frequency: .three, shade: .striped)
+    ]
+    return VStack {
+        ForEach(cards) { card in
+            CardView(card: card)
+        }
+    }
+}
