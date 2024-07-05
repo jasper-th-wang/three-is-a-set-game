@@ -9,6 +9,13 @@ import SwiftUI
 
 @main
 struct SoloSetGameApp: App {
+    let testing: SoloSetGame<ClassicTheme>
+    
+    init() {
+        testing = SoloSetGame(with: ClassicTheme())
+        print("init!")
+    }
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
