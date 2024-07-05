@@ -9,12 +9,7 @@ import SwiftUI
 
 @main
 struct SoloSetGameApp: App {
-    let testing: SoloSetGame<ClassicTheme>
-    
-    init() {
-        testing = SoloSetGame(with: ClassicTheme())
-        print("init!")
-    }
+   @StateObject var game = SoloSetGame()
     
     var body: some Scene {
         WindowGroup {
