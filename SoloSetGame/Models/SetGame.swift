@@ -39,7 +39,7 @@ struct SetGame {
         if selectedCards.count < 3 {
             dealtCards[chosenIndex].isSelected.toggle()
         } else {
-            if isMatchingSet(cards: selectedCards) {
+            if hasMatchingSet() {
                 print("Matched")
                 // remove matched cards, deal 3 cards and select chosen card
                 dealtCards.removeAll { $0.isSelected == true }
@@ -68,9 +68,9 @@ struct SetGame {
         deck.removeLast(numberToDeal)
     }
 
-    func isMatchingSet(cards: [SetCard]) -> Bool {
+    func hasMatchingSet() -> Bool {
         // should throw error but i havent learned yet
-        guard cards.count == 3 else { return false }
+        guard selectedCards.count == 3 else { return false }
 
         // make a dictionary with key as attribute, value as sets
         // if given attribute all same for 3 cards -> set value will be 1
@@ -78,7 +78,7 @@ struct SetGame {
         // if a set value is 2 -> return false, otherwise true
         let attributes = ["color", "shape", "frequency", "shade"]
         var attributesDict = attributes.reduce(into: [String: Set<String>]()) { $0[$1] = Set<String>() }
-        for card in cards {
+        for card in selectedCards {
             attributesDict["color"]?.insert(card.color.rawValue)
             attributesDict["shape"]?.insert(card.shape.rawValue)
             attributesDict["frequency"]?.insert(String(card.frequency.rawValue))
