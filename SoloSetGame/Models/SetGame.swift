@@ -41,17 +41,16 @@ struct SetGame {
         } else {
             if isMatchingSet(cards: selectedCards) {
                 print("Matched")
-                // remove matched cards
+                // remove matched cards, deal 3 cards and select chosen card
                 dealtCards.removeAll { $0.isSelected == true }
-                // select chosen card IF it's not removed (can check equality)
-                if dealtCards[chosenIndex] == newChosenCard {
-                    dealtCards[chosenIndex].isSelected.toggle()
+                if let chosenIndex = dealtCards.firstIndex(of: newChosenCard) {
+                    dealtCards[chosenIndex].isSelected = true
                 }
+                dealFromDeck(numberOfCards: 3)
 
             } else {
                 print("Not Matched!")
-                // deselect all cards
-                // select touched on card
+                // deselect all cards and select chosen card
                 for idx in dealtCards.indices {
                     if dealtCards[idx].isSelected {
                         dealtCards[idx].isSelected.toggle()

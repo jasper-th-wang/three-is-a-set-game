@@ -30,5 +30,9 @@ class SoloSetGame: ObservableObject {
         game.chooseCard(card)
     }
     
+    func dealThreeCards() -> Void {
+        game.dealFromDeck(numberOfCards: 3)
+    }
+    
 
 }
