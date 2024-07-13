@@ -43,6 +43,7 @@ struct SetGame {
         if (selectedCards.count < 3) {
             dealtCards[chosenIndex].isSelected.toggle()
         } else {
+            // TODO: need to implement
             if isMatchingSet(cards: selectedCards) {
                 print("Matched")
             } else {
@@ -72,7 +73,7 @@ struct SetGame {
         // if given attribute all same for 3 cards -> set value will be 1
         // if it's all different -> set value will be 3
         // if a set value is 2 -> return false, otherwise true
-        var attributes = ["color", "shape", "frequency", "shade"]
+        let attributes = ["color", "shape", "frequency", "shade"]
         var attributesDict = attributes.reduce(into: [String: Set<String>]()) { $0[$1] = Set<String>()}
         cards.forEach { card in
             attributesDict["color"]?.insert(card.color.rawValue)
