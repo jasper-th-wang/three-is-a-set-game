@@ -20,9 +20,7 @@ struct SetGame {
     }
 
     var matchStatus: MatchStatus
-    enum MatchStatus {
-        case match, mismatch, nomatch
-    }
+
 
     init() {
         deck = SetGame.generateNewDeck()
@@ -39,11 +37,13 @@ struct SetGame {
 
     mutating func chooseCard(_ newChosenCard: SetCard) {
         guard let chosenIndex = dealtCards.firstIndex(of: newChosenCard) else { return }
-//        print(chosenIndex)
-//        print(selectedCards.count)
         if selectedCards.count == 3 {
-            let isMatch = processSet(newChosenCard, chosenIndex)
+            let isMatch = processPotentialSet()
             matchStatus = isMatch ? .match : .mismatch
+            
+            if let chosenIndex = dealtCards.firstIndex(of: newChosenCard) {
+                selectCard(at: chosenIndex)
+            }
         } else {
             toggleCard(at: chosenIndex)
             matchStatus = .nomatch
@@ -82,22 +82,14 @@ struct SetGame {
         return true
     }
 
-    private mutating func processSet(_ newChosenCard: SetCard, _ chosenIndex: Array<SetCard>.Index) -> Bool {
+    private mutating func processPotentialSet() -> Bool {
         if hasMatchingSet() {
-            // remove matched cards
             dealtCards.removeAll { $0.isSelected == true }
-
-            // select chosen card
-            if let chosenIndex = dealtCards.firstIndex(of: newChosenCard) {
-                selectCard(at: chosenIndex)
-            }
-
             dealFromDeck(numberOfCards: 3)
             print("Matched")
             return true
         } else {
             deselectAllCards()
-            selectCard(at: chosenIndex)
             print("Not Matched!")
             return false
         }

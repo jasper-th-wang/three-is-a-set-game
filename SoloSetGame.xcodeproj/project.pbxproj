@@ -18,6 +18,7 @@
 		ECBC5AEC2C386CCD005704B0 /* SoloSetGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC5AEB2C386CCD005704B0 /* SoloSetGame.swift */; };
 		ECBC5AEE2C386CEF005704B0 /* SetTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC5AED2C386CEF005704B0 /* SetTheme.swift */; };
 		ECBC5AF02C389847005704B0 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC5AEF2C389847005704B0 /* CardView.swift */; };
+		ECF994A52C42EFE300341176 /* MatchStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECF994A42C42EFE300341176 /* MatchStatus.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,6 +34,7 @@
 		ECBC5AEB2C386CCD005704B0 /* SoloSetGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloSetGame.swift; sourceTree = "<group>"; };
 		ECBC5AED2C386CEF005704B0 /* SetTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetTheme.swift; sourceTree = "<group>"; };
 		ECBC5AEF2C389847005704B0 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		ECF994A42C42EFE300341176 /* MatchStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchStatus.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -100,6 +102,7 @@
 				EC6F23D32C3761A500412113 /* SetGame.swift */,
 				EC6F23D52C37628B00412113 /* SetCard.swift */,
 				ECBC5AED2C386CEF005704B0 /* SetTheme.swift */,
+				ECF994A42C42EFE300341176 /* MatchStatus.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -177,6 +180,7 @@
 				ECBC5AF02C389847005704B0 /* CardView.swift in Sources */,
 				ECBC5AEC2C386CCD005704B0 /* SoloSetGame.swift in Sources */,
 				EC6F23C72C37616C00412113 /* SoloSetGameView.swift in Sources */,
+				ECF994A52C42EFE300341176 /* MatchStatus.swift in Sources */,
 				ECBC5AEE2C386CEF005704B0 /* SetTheme.swift in Sources */,
 				EC6F23C52C37616C00412113 /* SoloSetGameApp.swift in Sources */,
 				EC6F23D62C37628B00412113 /* SetCard.swift in Sources */,

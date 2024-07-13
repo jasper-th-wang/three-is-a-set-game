@@ -12,6 +12,7 @@ struct SoloSetGameView: View {
     var body: some View {
         
         VStack {
+            Text(soloSetGame.matchStatus.renderStatus())
             ScrollView {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))]) {
                     ForEach(soloSetGame.dealtCards) { card in
@@ -33,7 +34,18 @@ struct SoloSetGameView: View {
     }
 }
 
-
+private extension MatchStatus {
+    func renderStatus() -> String {
+        switch self {
+        case .match:
+            return "It's a set!"
+        case .mismatch:
+            return "Not a set!"
+        case .nomatch:
+            return ""
+        }
+    }
+}
 
 
 #Preview {
