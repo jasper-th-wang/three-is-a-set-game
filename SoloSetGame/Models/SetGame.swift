@@ -4,7 +4,6 @@
 //
 //  Created by Jasper Wang on 2024-07-04.
 //
-
 import Foundation
 
 struct SetGame {
@@ -20,9 +19,15 @@ struct SetGame {
         dealtCards.filter { $0.isSelected == true }
     }
 
+    var matchStatus: MatchStatus
+    enum MatchStatus {
+        case match, mismatch, nomatch
+    }
+
     init() {
         deck = SetGame.generateNewDeck()
         dealtCards = []
+        matchStatus = .nomatch
         dealFromDeck(numberOfCards: SetGame.INITIAL_NUMBER_OF_CARDS)
     }
 
@@ -37,9 +42,11 @@ struct SetGame {
 //        print(chosenIndex)
 //        print(selectedCards.count)
         if selectedCards.count == 3 {
-            processSet(newChosenCard, chosenIndex)
+            let isMatch = processSet(newChosenCard, chosenIndex)
+            matchStatus = isMatch ? .match : .mismatch
         } else {
             toggleCard(at: chosenIndex)
+            matchStatus = .nomatch
         }
     }
 
@@ -75,7 +82,7 @@ struct SetGame {
         return true
     }
 
-    private mutating func processSet(_ newChosenCard: SetCard, _ chosenIndex: Array<SetCard>.Index) {
+    private mutating func processSet(_ newChosenCard: SetCard, _ chosenIndex: Array<SetCard>.Index) -> Bool {
         if hasMatchingSet() {
             // remove matched cards
             dealtCards.removeAll { $0.isSelected == true }
@@ -85,14 +92,14 @@ struct SetGame {
                 selectCard(at: chosenIndex)
             }
 
-            // deal 3 cards and
             dealFromDeck(numberOfCards: 3)
-
             print("Matched")
+            return true
         } else {
             deselectAllCards()
             selectCard(at: chosenIndex)
             print("Not Matched!")
+            return false
         }
     }
 
