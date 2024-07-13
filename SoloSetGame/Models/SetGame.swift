@@ -36,9 +36,7 @@ struct SetGame {
         guard let chosenIndex = dealtCards.firstIndex(of: newChosenCard) else { return }
         print(chosenIndex)
         print(selectedCards.count)
-        if selectedCards.count < 3 {
-            dealtCards[chosenIndex].isSelected.toggle()
-        } else {
+        if selectedCards.count == 3 {
             if hasMatchingSet() {
                 print("Matched")
                 // remove matched cards, deal 3 cards and select chosen card
@@ -58,6 +56,8 @@ struct SetGame {
                 }
                 dealtCards[chosenIndex].isSelected = true
             }
+        } else {
+            dealtCards[chosenIndex].isSelected.toggle()
         }
     }
 
