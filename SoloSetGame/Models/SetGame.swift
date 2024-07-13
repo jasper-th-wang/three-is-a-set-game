@@ -19,47 +19,8 @@ struct SetGame {
         dealtCards.filter { $0.isSelected == true }
     }
 
-    var matchStatus: MatchStatus
-
-
-    init() {
-        deck = SetGame.generateNewDeck()
-        dealtCards = []
-        matchStatus = .nomatch
-        dealFromDeck(numberOfCards: SetGame.INITIAL_NUMBER_OF_CARDS)
-    }
-
-    static func generateNewDeck() -> [SetCard] {
-        return SetCard.generatePermutations().map { permutation in
-            SetCard(color: permutation.0, shape: permutation.1, frequency: permutation.2, shade: permutation.3)
-        }.shuffled()
-    }
-
-    mutating func chooseCard(_ newChosenCard: SetCard) {
-        guard let chosenIndex = dealtCards.firstIndex(of: newChosenCard) else { return }
-        if selectedCards.count == 3 {
-            let isMatch = processPotentialSet()
-            matchStatus = isMatch ? .match : .mismatch
-            
-            if let chosenIndex = dealtCards.firstIndex(of: newChosenCard) {
-                selectCard(at: chosenIndex)
-            }
-        } else {
-            toggleCard(at: chosenIndex)
-            matchStatus = .nomatch
-        }
-    }
-
-    mutating func dealFromDeck(numberOfCards numberRequested: Int) {
-        guard numberRequested > 0 else { return }
-        let numberToDeal = min(numberRequested, deck.count)
-        dealtCards.append(contentsOf: deck.suffix(from: deck.count - numberRequested))
-        deck.removeLast(numberToDeal)
-    }
-
-    func hasMatchingSet() -> Bool {
-        // should throw error but i havent learned yet
-        guard selectedCards.count == 3 else { return false }
+    var matchStatus: MatchStatus {
+        guard selectedCards.count == 3 else { return .nomatch }
 
         // make a dictionary with key as attribute, value as sets
         // if given attribute all same for 3 cards -> set value will be 1
@@ -76,23 +37,48 @@ struct SetGame {
 
         for attribute in attributesDict {
             if attribute.value.count == 2 {
-                return false
+                return .mismatch
             }
         }
-        return true
+        return .match
     }
 
-    private mutating func processPotentialSet() -> Bool {
-        if hasMatchingSet() {
+
+    init() {
+        deck = SetGame.generateNewDeck()
+        dealtCards = []
+        dealFromDeck(numberOfCards: SetGame.INITIAL_NUMBER_OF_CARDS)
+    }
+
+    static func generateNewDeck() -> [SetCard] {
+        return SetCard.generatePermutations().map { permutation in
+            SetCard(color: permutation.0, shape: permutation.1, frequency: permutation.2, shade: permutation.3)
+        }.shuffled()
+    }
+
+    mutating func chooseCard(_ newChosenCard: SetCard) {
+        guard let chosenIndex = dealtCards.firstIndex(of: newChosenCard) else { return }
+        
+        switch matchStatus {
+        case .match:
             dealtCards.removeAll { $0.isSelected == true }
             dealFromDeck(numberOfCards: 3)
-            print("Matched")
-            return true
-        } else {
+            if let chosenIndex = dealtCards.firstIndex(of: newChosenCard) {
+                selectCard(at: chosenIndex)
+            }
+        case .mismatch:
             deselectAllCards()
-            print("Not Matched!")
-            return false
+            selectCard(at: chosenIndex)
+        case .nomatch:
+            toggleCard(at: chosenIndex)
         }
+    }
+
+    mutating func dealFromDeck(numberOfCards numberRequested: Int) {
+        guard numberRequested > 0 else { return }
+        let numberToDeal = min(numberRequested, deck.count)
+        dealtCards.append(contentsOf: deck.suffix(from: deck.count - numberRequested))
+        deck.removeLast(numberToDeal)
     }
 
     private mutating func selectCard(at chosenIndex: Array<SetCard>.Index) {
