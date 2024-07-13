@@ -44,12 +44,12 @@ struct SetGame {
 
 
     init() {
-        deck = SetGame.generateNewDeck()
+        deck = SetGame.generateNewShuffledDeck()
         dealtCards = []
         dealFromDeck(numberOfCards: SetGame.INITIAL_NUMBER_OF_CARDS)
     }
 
-    static func generateNewDeck() -> [SetCard] {
+    static func generateNewShuffledDeck() -> [SetCard] {
         return SetCard.generatePermutations().map { permutation in
             SetCard(color: permutation.0, shape: permutation.1, frequency: permutation.2, shade: permutation.3)
         }.shuffled()
