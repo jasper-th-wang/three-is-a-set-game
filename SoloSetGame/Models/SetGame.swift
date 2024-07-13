@@ -34,30 +34,12 @@ struct SetGame {
 
     mutating func chooseCard(_ newChosenCard: SetCard) {
         guard let chosenIndex = dealtCards.firstIndex(of: newChosenCard) else { return }
-        print(chosenIndex)
-        print(selectedCards.count)
+//        print(chosenIndex)
+//        print(selectedCards.count)
         if selectedCards.count == 3 {
-            if hasMatchingSet() {
-                print("Matched")
-                // remove matched cards, deal 3 cards and select chosen card
-                dealtCards.removeAll { $0.isSelected == true }
-                if let chosenIndex = dealtCards.firstIndex(of: newChosenCard) {
-                    dealtCards[chosenIndex].isSelected = true
-                }
-                dealFromDeck(numberOfCards: 3)
-
-            } else {
-                print("Not Matched!")
-                // deselect all cards and select chosen card
-                for idx in dealtCards.indices {
-                    if dealtCards[idx].isSelected {
-                        dealtCards[idx].isSelected.toggle()
-                    }
-                }
-                dealtCards[chosenIndex].isSelected = true
-            }
+            processSet(newChosenCard, chosenIndex)
         } else {
-            dealtCards[chosenIndex].isSelected.toggle()
+            toggleCard(at: chosenIndex)
         }
     }
 
@@ -91,5 +73,42 @@ struct SetGame {
             }
         }
         return true
+    }
+
+    private mutating func processSet(_ newChosenCard: SetCard, _ chosenIndex: Array<SetCard>.Index) {
+        if hasMatchingSet() {
+            // remove matched cards
+            dealtCards.removeAll { $0.isSelected == true }
+
+            // select chosen card
+            if let chosenIndex = dealtCards.firstIndex(of: newChosenCard) {
+                selectCard(at: chosenIndex)
+            }
+
+            // deal 3 cards and
+            dealFromDeck(numberOfCards: 3)
+
+            print("Matched")
+        } else {
+            deselectAllCards()
+            selectCard(at: chosenIndex)
+            print("Not Matched!")
+        }
+    }
+
+    private mutating func selectCard(at chosenIndex: Array<SetCard>.Index) {
+        dealtCards[chosenIndex].isSelected = true
+    }
+
+    private mutating func toggleCard(at chosenIndex: Array<SetCard>.Index) {
+        dealtCards[chosenIndex].isSelected.toggle()
+    }
+
+    private mutating func deselectAllCards() {
+        for idx in dealtCards.indices {
+            if dealtCards[idx].isSelected {
+                toggleCard(at: idx)
+            }
+        }
     }
 }
