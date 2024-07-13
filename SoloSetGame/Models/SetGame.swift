@@ -35,12 +35,11 @@ struct SetGame {
             attributesDict["shade"]?.insert(card.shade.rawValue)
         }
 
-        for attribute in attributesDict {
-            if attribute.value.count == 2 {
-                return .mismatch
-            }
+        if attributesDict.contains(where: { $0.value.count == 2}) {
+            return .mismatch
+        } else {
+            return .match
         }
-        return .match
     }
 
 
