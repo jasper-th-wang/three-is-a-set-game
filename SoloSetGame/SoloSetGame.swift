@@ -12,6 +12,7 @@ class SoloSetGame: ObservableObject {
     var dealtCards: [SetCard] {
         game.dealtCards
     }
+
     var matchStatus: MatchStatus {
         game.matchStatus
     }
@@ -29,12 +30,15 @@ class SoloSetGame: ObservableObject {
         return game.numberOfCardsInDeck
     }
     
-    func chooseCard(_ card: SetCard) -> Void {
+    func chooseCard(_ card: SetCard) {
         game.chooseCard(card)
     }
     
-    func dealThreeCards() -> Void {
+    func dealThreeCards() {
         game.dealFromDeck(numberOfCards: 3)
     }
     
+    func startNewGame() {
+        game = SoloSetGame.createSetGame()
+    }
 }

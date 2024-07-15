@@ -10,9 +10,8 @@ import SwiftUI
 struct SoloSetGameView: View {
     @ObservedObject var soloSetGame: SoloSetGame
     var body: some View {
-        
         VStack {
-            Text(soloSetGame.matchStatus.renderStatus())
+            Text(soloSetGame.matchStatus.renderStatusMessage())
             ScrollView {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))]) {
                     ForEach(soloSetGame.dealtCards) { card in
@@ -28,6 +27,9 @@ struct SoloSetGameView: View {
                 Button(action: soloSetGame.dealThreeCards, label: {
                     Text("Deal 3 Cards")
                 })
+                Button(action: soloSetGame.startNewGame, label: {
+                    Text("New Game")
+                })
             }
         }
         .padding()
@@ -35,7 +37,7 @@ struct SoloSetGameView: View {
 }
 
 private extension MatchStatus {
-    func renderStatus() -> String {
+    func renderStatusMessage() -> String {
         switch self {
         case .match:
             return "It's a set!"
