@@ -15,7 +15,7 @@ struct SoloSetGameView: View {
             ScrollView {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))]) {
                     ForEach(soloSetGame.dealtCards) { card in
-                        CardView(card: card)
+                        CardView(card: card, selectedColor: soloSetGame.matchStatus.renderStatusColor())
                             .onTapGesture {
                                 soloSetGame.chooseCard(card)
                             }
@@ -47,8 +47,18 @@ private extension MatchStatus {
             return ""
         }
     }
-}
 
+    func renderStatusColor() -> Color {
+        switch self {
+        case .match:
+            return .green
+        case .mismatch:
+            return .red
+        case .nomatch:
+            return .yellow
+        }
+    }
+}
 
 #Preview {
     SoloSetGameView(soloSetGame: SoloSetGame())

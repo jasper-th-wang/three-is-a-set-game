@@ -9,14 +9,15 @@ import SwiftUI
 
 struct CardView: View, RenderableSetCard {
     let card: SetCard
-    
+    var selectedColor: Color
+
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 12)
                 .stroke(.blue, lineWidth: 2)
-                .fill(card.isSelected ? .yellow.opacity(0.4) : .white)
+                .fill(card.isSelected ? selectedColor.opacity(0.4) : .white)
             VStack(spacing: 20) {
-                ForEach(0..<renderFrequency(), id: \.self) { _ in
+                ForEach(0 ..< renderFrequency(), id: \.self) { _ in
                     renderShape()
                         .fill(renderColor().opacity(renderShadeAsOpacity()))
                         .stroke(renderColor(), lineWidth: 10)
@@ -25,9 +26,9 @@ struct CardView: View, RenderableSetCard {
             }
             .padding(30)
         }
-        .aspectRatio(2/3, contentMode: .fit)
+        .aspectRatio(2 / 3, contentMode: .fit)
     }
-    
+
     func renderShape() -> AnyShape {
         switch card.shape {
         case .diamond:
@@ -38,7 +39,7 @@ struct CardView: View, RenderableSetCard {
             return AnyShape(Oval())
         }
     }
-    
+
     func renderColor() -> Color {
         switch card.color {
         case .red:
@@ -49,7 +50,7 @@ struct CardView: View, RenderableSetCard {
             return Color.green
         }
     }
-    
+
     func renderShadeAsOpacity() -> CGFloat {
         switch card.shade {
         case .open:
@@ -60,11 +61,10 @@ struct CardView: View, RenderableSetCard {
             return 0.5
         }
     }
-    
+
     func renderFrequency() -> Int {
         return card.frequency.rawValue
     }
-    
 }
 
 protocol RenderableSetCard {
@@ -76,17 +76,17 @@ protocol RenderableSetCard {
 
 #Preview("Test multiple card types") {
     let cards = [
-    SetCard(color: .red, shape: .oval, frequency: .one, shade: .open),
-    SetCard(color: .green, shape: .diamond, frequency: .two, shade: .solid),
-    SetCard(color: .blue, shape: .rectangle, frequency: .three, shade: .striped)
+        SetCard(color: .red, shape: .oval, frequency: .one, shade: .open),
+        SetCard(color: .green, shape: .diamond, frequency: .two, shade: .solid),
+        SetCard(color: .blue, shape: .rectangle, frequency: .three, shade: .striped)
     ]
     return VStack {
         ForEach(cards) { card in
-            CardView(card: card)
+            CardView(card: card, selectedColor: .yellow)
         }
     }
 }
 
 #Preview("Selected Card") {
-    return CardView(card: SetCard(color: .red, shape: .oval, frequency: .one, shade: .open, isSelected: true))
+    CardView(card: SetCard(color: .red, shape: .oval, frequency: .one, shade: .open, isSelected: true), selectedColor: .yellow)
 }
