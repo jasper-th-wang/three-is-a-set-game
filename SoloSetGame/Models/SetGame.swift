@@ -22,10 +22,6 @@ struct SetGame {
     var matchStatus: MatchStatus {
         guard selectedCards.count == 3 else { return .nomatch }
 
-        // make a dictionary with key as attribute, value as sets
-        // if given attribute all same for 3 cards -> set value will be 1
-        // if it's all different -> set value will be 3
-        // if a set value is 2 -> return false, otherwise true
         let attributes = ["color", "shape", "frequency", "shade"]
         var attributesDict = attributes.reduce(into: [String: Set<String>]()) { $0[$1] = Set<String>() }
         for card in selectedCards {
@@ -35,13 +31,15 @@ struct SetGame {
             attributesDict["shade"]?.insert(card.shade.rawValue)
         }
 
-        if attributesDict.contains(where: { $0.value.count == 2}) {
+        if attributesDict.contains(where: { $0.value.count == 2 }) {
+            // If the attributes are neither all the same, or all different, the value for the attribute will be 2
             return .mismatch
         } else {
+            // If a given attributes are all the same for 3 cards -> the value for the attribute will be 1
+            // If the attributes are all different -> the value will be 3
             return .match
         }
     }
-
 
     init() {
         deck = SetGame.generateNewShuffledDeck()
@@ -57,7 +55,7 @@ struct SetGame {
 
     mutating func chooseCard(_ newChosenCard: SetCard) {
         guard let chosenIndex = dealtCards.firstIndex(of: newChosenCard) else { return }
-        
+
         switch matchStatus {
         case .match:
             dealtCards.removeAll { $0.isSelected == true }
