@@ -16,28 +16,32 @@ class SoloSetGame: ObservableObject {
     var matchStatus: MatchStatus {
         game.matchStatus
     }
-    
+
     private static func createSetGame() -> SetGame {
         return SetGame()
     }
-    
+
     init() {
         game = SoloSetGame.createSetGame()
     }
-    
+
     // INTENT:
     func getNumberOfCardsInDeck() -> Int {
         return game.numberOfCardsInDeck
     }
-    
+
+    func getNumberOfSetsFound() -> Int {
+        return game.numberOfSetsFound
+    }
+
     func chooseCard(_ card: SetCard) {
         game.chooseCard(card)
     }
-    
+
     func dealThreeCards() {
         game.dealFromDeck(numberOfCards: 3)
     }
-    
+
     func startNewGame() {
         game = SoloSetGame.createSetGame()
     }

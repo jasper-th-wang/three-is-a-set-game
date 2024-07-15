@@ -30,6 +30,7 @@ struct SoloSetGameView: View {
                 Button(action: soloSetGame.startNewGame, label: {
                     Text("New Game")
                 })
+                Text("Number of Sets Found: \(soloSetGame.getNumberOfSetsFound())")
             }
         }
         .padding()

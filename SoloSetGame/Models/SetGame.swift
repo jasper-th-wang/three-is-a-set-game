@@ -19,6 +19,8 @@ struct SetGame {
         dealtCards.filter { $0.isSelected == true }
     }
 
+    var numberOfSetsFound: Int
+
     var matchStatus: MatchStatus {
         guard selectedCards.count == 3 else { return .nomatch }
 
@@ -44,6 +46,7 @@ struct SetGame {
     init() {
         deck = SetGame.generateNewShuffledDeck()
         dealtCards = []
+        numberOfSetsFound = 0
         dealFromDeck(numberOfCards: SetGame.INITIAL_NUMBER_OF_CARDS)
     }
 
@@ -63,6 +66,7 @@ struct SetGame {
             if let chosenIndex = dealtCards.firstIndex(of: newChosenCard) {
                 selectCard(at: chosenIndex)
             }
+            numberOfSetsFound += 1
         case .mismatch:
             deselectAllCards()
             selectCard(at: chosenIndex)
