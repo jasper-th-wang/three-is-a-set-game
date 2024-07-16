@@ -31,7 +31,7 @@ class SoloSetGame: ObservableObject {
     }
 
     func getNumberOfSetsFound() -> Int {
-        return game.numberOfSetsFound
+        return game.numberOfSetsMatched
     }
 
     func chooseCard(_ card: SetCard) {

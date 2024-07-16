@@ -19,7 +19,7 @@ struct SetGame {
         dealtCards.filter { $0.isSelected == true }
     }
 
-    var numberOfSetsFound: Int
+    var numberOfSetsMatched: Int
 
     var matchStatus: MatchStatus {
         guard selectedCards.count == 3 else { return .nomatch }
@@ -34,10 +34,10 @@ struct SetGame {
         }
 
         if attributesDict.contains(where: { $0.value.count == 2 }) {
-            // If the attributes are neither all the same, or all different, the value for the attribute will be 2
+            // If an attribute (e.g., color) are NEITHER all the same (e.g., all red), or all different, the value for this attribute will be 2
             return .mismatch
         } else {
-            // If a given attributes are all the same for 3 cards -> the value for the attribute will be 1
+            // If an attribute are all the same for the 3 cards -> the value for the attribute will be 1
             // If the attributes are all different -> the value will be 3
             return .match
         }
@@ -46,7 +46,7 @@ struct SetGame {
     init() {
         deck = SetGame.generateNewShuffledDeck()
         dealtCards = []
-        numberOfSetsFound = 0
+        numberOfSetsMatched = 0
         dealFromDeck(numberOfCards: SetGame.INITIAL_NUMBER_OF_CARDS)
     }
 
@@ -63,10 +63,11 @@ struct SetGame {
         case .match:
             dealtCards.removeAll { $0.isSelected == true }
             dealFromDeck(numberOfCards: 3)
+            // Chosen card may be removed, hence existence needs to be checked again.
             if let chosenIndex = dealtCards.firstIndex(of: newChosenCard) {
                 selectCard(at: chosenIndex)
             }
-            numberOfSetsFound += 1
+            numberOfSetsMatched += 1
         case .mismatch:
             deselectAllCards()
             selectCard(at: chosenIndex)
