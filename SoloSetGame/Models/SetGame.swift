@@ -57,22 +57,17 @@ struct SetGame {
     }
 
     mutating func chooseCard(_ newChosenCard: SetCard) {
-        guard let chosenIndex = dealtCards.firstIndex(of: newChosenCard) else { return }
-
         switch matchStatus {
         case .match:
             dealtCards.removeAll { $0.isSelected == true }
             dealFromDeck(numberOfCards: 3)
-            // Chosen card may be removed, hence existence needs to be checked again.
-            if let chosenIndex = dealtCards.firstIndex(of: newChosenCard) {
-                selectCard(at: chosenIndex)
-            }
+            selectCard(newChosenCard)
             numberOfSetsMatched += 1
         case .mismatch:
             deselectAllCards()
-            selectCard(at: chosenIndex)
+            selectCard(newChosenCard)
         case .nomatch:
-            toggleCard(at: chosenIndex)
+            toggleCard(newChosenCard)
         }
     }
 
@@ -83,18 +78,26 @@ struct SetGame {
         deck.removeLast(numberToDeal)
     }
 
-    private mutating func selectCard(at chosenIndex: Array<SetCard>.Index) {
+    private mutating func selectCard(_ card: SetCard) {
+        guard let chosenIndex = dealtCards.firstIndex(of: card) else {
+            print("\(card) cannot be selected because it doesn't exist or hasn't been dealt")
+            return
+        }
         dealtCards[chosenIndex].isSelected = true
     }
 
-    private mutating func toggleCard(at chosenIndex: Array<SetCard>.Index) {
+    private mutating func toggleCard(_ card: SetCard) {
+        guard let chosenIndex = dealtCards.firstIndex(of: card) else {
+            print("\(card) cannot be toggled because it doesn't exist or hasn't been dealt")
+            return
+        }
         dealtCards[chosenIndex].isSelected.toggle()
     }
 
     private mutating func deselectAllCards() {
         for idx in dealtCards.indices {
             if dealtCards[idx].isSelected {
-                toggleCard(at: idx)
+                dealtCards[idx].isSelected.toggle()
             }
         }
     }

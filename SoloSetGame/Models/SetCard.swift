@@ -9,16 +9,17 @@ import Foundation
 
 struct SetCard: Equatable, Identifiable, CustomDebugStringConvertible {
     let id = UUID()
-    
+
     let color: Color
     let shape: Shape
     let frequency: Frequency
     let shade: Shade
     var isSelected: Bool = false
-    
+
     var debugDescription: String {
         "[\(color.rawValue), \(shape.rawValue), \(frequency.rawValue), \(shade.rawValue)]"
     }
+
     enum Color: String, CaseIterable {
         case green, blue, red
     }
@@ -34,7 +35,7 @@ struct SetCard: Equatable, Identifiable, CustomDebugStringConvertible {
     enum Shade: String, CaseIterable {
         case striped, solid, open
     }
-    
+
     static func generatePermutations() -> [(Color, Shape, Frequency, Shade)] {
         var result: [(Color, Shape, Frequency, Shade)] = []
         for color in Color.allCases {
@@ -50,3 +51,12 @@ struct SetCard: Equatable, Identifiable, CustomDebugStringConvertible {
     }
 }
 
+extension SetCard {
+    static func == (lhs: SetCard, rhs: SetCard) -> Bool {
+        return
+            lhs.color == rhs.color &&
+            lhs.frequency == rhs.frequency &&
+            lhs.shade == rhs.shade &&
+            lhs.shape == rhs.shape
+    }
+}
