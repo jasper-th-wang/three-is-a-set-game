@@ -11,29 +11,38 @@ struct SoloSetGameView: View {
     @ObservedObject var soloSetGame: SoloSetGame
     var body: some View {
         VStack {
-            Text(soloSetGame.matchStatus.renderStatusMessage())
-            ScrollView {
-                AspectVGrid(soloSetGame.dealtCards, aspectRatio: 2 / 3) { card in
-                    CardView(card: card, selectedColor: soloSetGame.matchStatus.renderStatusColor())
-                        .padding(4)
-                        .onTapGesture {
-                            soloSetGame.chooseCard(card)
-                        }
+            VStack {
+                Text(soloSetGame.matchStatus.renderStatusMessage())
+                if soloSetGame.dealtCards.count > 20 {
+                    ScrollView {
+                        cards
+                    }
+                } else {
+                    cards
                 }
-                .padding()
-            }
-            HStack {
-                Button(action: soloSetGame.dealThreeCards, label: {
-                    Text("Deal 3 Cards")
-                })
-                Button(action: soloSetGame.startNewGame, label: {
-                    Text("New Game")
-                })
-                Text("Number of Sets Found: \(soloSetGame.getNumberOfSetsFound())")
-                Text("Number of Cards Left: \(soloSetGame.getNumberOfCardsInDeck())")
+                HStack {
+                    Button(action: soloSetGame.dealThreeCards, label: {
+                        Text("Deal 3 Cards")
+                    })
+                    Button(action: soloSetGame.startNewGame, label: {
+                        Text("New Game")
+                    })
+                    Text("Number of Sets Found: \(soloSetGame.getNumberOfSetsFound())")
+                    Text("Number of Cards Left: \(soloSetGame.getNumberOfCardsInDeck())")
+                }
             }
         }
         .padding()
+    }
+
+    var cards: some View {
+        AspectVGrid(soloSetGame.dealtCards, aspectRatio: 2 / 3) { card in
+            CardView(card: card, selectedColor: soloSetGame.matchStatus.renderStatusColor())
+                .padding(4)
+                .onTapGesture {
+                    soloSetGame.chooseCard(card)
+                }
+        }
     }
 }
 
