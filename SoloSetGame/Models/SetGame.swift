@@ -74,7 +74,7 @@ struct SetGame {
     mutating func dealFromDeck(numberOfCards numberRequested: Int) {
         guard numberRequested > 0 else { return }
         let numberToDeal = min(numberRequested, deck.count)
-        dealtCards.append(contentsOf: deck.suffix(from: deck.count - numberRequested))
+        dealtCards.append(contentsOf: deck.suffix(from: deck.count - numberToDeal))
         deck.removeLast(numberToDeal)
     }
 

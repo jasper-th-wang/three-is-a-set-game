@@ -31,6 +31,7 @@ struct SoloSetGameView: View {
                     Text("New Game")
                 })
                 Text("Number of Sets Found: \(soloSetGame.getNumberOfSetsFound())")
+                Text("Number of Cards Left: \(soloSetGame.getNumberOfCardsInDeck())")
             }
         }
         .padding()
