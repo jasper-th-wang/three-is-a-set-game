@@ -87,10 +87,12 @@ protocol RenderableSetCard {
     return VStack {
         ForEach(cards) { card in
             CardView(card: card, selectedColor: .yellow)
+                .aspectRatio(2 / 3, contentMode: .fit)
         }
     }
 }
 
 #Preview("Selected Card") {
     CardView(card: SetCard(color: .red, shape: .oval, frequency: .one, shade: .open, isSelected: true), selectedColor: .yellow)
+        .aspectRatio(2 / 3, contentMode: .fit)
 }
