@@ -12,21 +12,25 @@ struct CardView: View, RenderableSetCard {
     var selectedColor: Color
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(.blue, lineWidth: 2)
-                .fill(card.isSelected ? selectedColor.opacity(0.4) : .white)
-            VStack(spacing: 20) {
-                ForEach(0 ..< renderFrequency(), id: \.self) { _ in
-                    renderShape()
-                        .fill(renderColor().opacity(renderShadeAsOpacity()))
-                        .stroke(renderColor(), lineWidth: 10)
-                        .aspectRatio(2, contentMode: .fit)
+        GeometryReader { geometry in
+            let shapeAspectRatio = geometry.size.width / geometry.size.height * 3
+
+            ZStack {
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(.blue, lineWidth: 2)
+                    .fill(card.isSelected ? selectedColor.opacity(0.4) : .white)
+                VStack(spacing: 20) {
+                    ForEach(0 ..< renderFrequency(), id: \.self) { _ in
+                        renderShape()
+                            .fill(renderColor().opacity(renderShadeAsOpacity()))
+                            .stroke(renderColor(), lineWidth: 10)
+                            .aspectRatio(shapeAspectRatio, contentMode: .fit)
+                    }
                 }
+                .padding(.horizontal, 15)
+                .padding(.vertical, 10)
             }
-            .padding(30)
         }
-        .aspectRatio(2 / 3, contentMode: .fit)
     }
 
     func renderShape() -> AnyShape {

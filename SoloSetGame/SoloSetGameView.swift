@@ -13,13 +13,12 @@ struct SoloSetGameView: View {
         VStack {
             Text(soloSetGame.matchStatus.renderStatusMessage())
             ScrollView {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))]) {
-                    ForEach(soloSetGame.dealtCards) { card in
-                        CardView(card: card, selectedColor: soloSetGame.matchStatus.renderStatusColor())
-                            .onTapGesture {
-                                soloSetGame.chooseCard(card)
-                            }
-                    }
+                AspectVGrid(soloSetGame.dealtCards, aspectRatio: 2 / 3) { card in
+                    CardView(card: card, selectedColor: soloSetGame.matchStatus.renderStatusColor())
+                        .padding(4)
+                        .onTapGesture {
+                            soloSetGame.chooseCard(card)
+                        }
                 }
                 .padding()
             }

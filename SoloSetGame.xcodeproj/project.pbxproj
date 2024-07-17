@@ -15,6 +15,7 @@
 		EC6F23CC2C37616D00412113 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EC6F23CB2C37616D00412113 /* Preview Assets.xcassets */; };
 		EC6F23D42C3761A500412113 /* SetGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6F23D32C3761A500412113 /* SetGame.swift */; };
 		EC6F23D62C37628B00412113 /* SetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6F23D52C37628B00412113 /* SetCard.swift */; };
+		EC816ABD2C4806B100C5DCA4 /* AspectVGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC816ABC2C4806B100C5DCA4 /* AspectVGrid.swift */; };
 		ECBC5AEC2C386CCD005704B0 /* SoloSetGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC5AEB2C386CCD005704B0 /* SoloSetGame.swift */; };
 		ECBC5AEE2C386CEF005704B0 /* SetTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC5AED2C386CEF005704B0 /* SetTheme.swift */; };
 		ECBC5AF02C389847005704B0 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBC5AEF2C389847005704B0 /* CardView.swift */; };
@@ -31,6 +32,7 @@
 		EC6F23CB2C37616D00412113 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		EC6F23D32C3761A500412113 /* SetGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetGame.swift; sourceTree = "<group>"; };
 		EC6F23D52C37628B00412113 /* SetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetCard.swift; sourceTree = "<group>"; };
+		EC816ABC2C4806B100C5DCA4 /* AspectVGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AspectVGrid.swift; sourceTree = "<group>"; };
 		ECBC5AEB2C386CCD005704B0 /* SoloSetGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloSetGame.swift; sourceTree = "<group>"; };
 		ECBC5AED2C386CEF005704B0 /* SetTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetTheme.swift; sourceTree = "<group>"; };
 		ECBC5AEF2C389847005704B0 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
@@ -60,6 +62,7 @@
 		EC6F23B82C37616C00412113 = {
 			isa = PBXGroup;
 			children = (
+				EC816ABC2C4806B100C5DCA4 /* AspectVGrid.swift */,
 				EC6F23C32C37616C00412113 /* SoloSetGame */,
 				EC6F23C22C37616C00412113 /* Products */,
 			);
@@ -181,6 +184,7 @@
 				ECBC5AEC2C386CCD005704B0 /* SoloSetGame.swift in Sources */,
 				EC6F23C72C37616C00412113 /* SoloSetGameView.swift in Sources */,
 				ECF994A52C42EFE300341176 /* MatchStatus.swift in Sources */,
+				EC816ABD2C4806B100C5DCA4 /* AspectVGrid.swift in Sources */,
 				ECBC5AEE2C386CEF005704B0 /* SetTheme.swift in Sources */,
 				EC6F23C52C37616C00412113 /* SoloSetGameApp.swift in Sources */,
 				EC6F23D62C37628B00412113 /* SetCard.swift in Sources */,
