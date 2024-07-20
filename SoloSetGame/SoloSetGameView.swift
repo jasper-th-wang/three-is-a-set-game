@@ -11,25 +11,17 @@ struct SoloSetGameView: View {
     @ObservedObject var soloSetGame: SoloSetGame
     var body: some View {
         VStack {
-            VStack {
-                Text(soloSetGame.matchStatus.renderStatusMessage())
-                if soloSetGame.dealtCards.count > 20 {
-                    ScrollView {
-                        cards
-                    }
-                } else {
-                    cards
-                }
-                HStack {
-                    Button(action: soloSetGame.dealThreeCards, label: {
-                        Text("Deal 3 Cards")
-                    })
-                    Button(action: soloSetGame.startNewGame, label: {
-                        Text("New Game")
-                    })
-                    Text("Number of Sets Found: \(soloSetGame.getNumberOfSetsFound())")
-                    Text("Number of Cards Left: \(soloSetGame.getNumberOfCardsInDeck())")
-                }
+            Text(soloSetGame.matchStatus.renderStatusMessage())
+            cards
+            HStack {
+                Button(action: soloSetGame.dealThreeCards, label: {
+                    Text("Deal 3 Cards")
+                })
+                Button(action: soloSetGame.startNewGame, label: {
+                    Text("New Game")
+                })
+                Text("Number of Sets Found: \(soloSetGame.getNumberOfSetsFound())")
+                Text("Number of Cards Left: \(soloSetGame.getNumberOfCardsInDeck())")
             }
         }
         .padding()

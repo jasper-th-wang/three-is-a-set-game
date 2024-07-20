@@ -29,10 +29,12 @@ struct AspectVGrid<Item: Identifiable, ItemView: View>: View {
             )
             let actualRenderingSize = max(gridItemSize, MINIMUM_WIDTH_SIZE)
             
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: actualRenderingSize), spacing: 0)], spacing: 0) {
-                ForEach(items) { item in
-                    content(item)
-                        .aspectRatio(aspectRatio, contentMode: .fit)
+            ScrollView {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: actualRenderingSize), spacing: 0)], spacing: 0) {
+                    ForEach(items) { item in
+                        content(item)
+                            .aspectRatio(aspectRatio, contentMode: .fit)
+                    }
                 }
             }
         }
