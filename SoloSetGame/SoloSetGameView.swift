@@ -10,22 +10,35 @@ import SwiftUI
 struct SoloSetGameView: View {
     @ObservedObject var soloSetGame: SoloSetGame
     var body: some View {
-        VStack {
-            Text(soloSetGame.matchStatus.renderStatusMessage())
-            cards
-                .animation(.default, value: soloSetGame.dealtCards)
-            HStack {
-                Button(action: soloSetGame.dealThreeCards, label: {
-                    Text("Deal 3 Cards")
-                }).disabled(soloSetGame.numberOfCardsInDeck == 0)
-                Button(action: soloSetGame.startNewGame, label: {
-                    Text("New Game")
-                })
-                Text("Number of Sets Found: \(soloSetGame.numberOfSetsFound)")
-                Text("Number of Cards Left: \(soloSetGame.numberOfCardsInDeck)")
+        ZStack {
+            VStack {
+                Text(soloSetGame.matchStatus.renderStatusMessage())
+                cards
+                    .animation(.default, value: soloSetGame.dealtCards)
+                HStack {
+                    Button(action: soloSetGame.dealThreeCards, label: {
+                        Text("Deal 3 Cards")
+                    }).disabled(soloSetGame.numberOfCardsInDeck == 0)
+                    Button(action: soloSetGame.startNewGame, label: {
+                        Text("New Game")
+                    })
+                    Text("Number of Sets Found: \(soloSetGame.numberOfSetsFound)")
+                    Text("Number of Cards Left: \(soloSetGame.numberOfCardsInDeck)")
+                }
             }
+            .padding()
+            ZStack {
+                Rectangle().fill(.white)
+                VStack {
+                    Text("You Win!").font(.largeTitle)
+                    Button(action: soloSetGame.startNewGame, label: {
+                        Text("New Game")
+                    })
+                }
+            }
+            .opacity(soloSetGame.isGameComplete ? 1 : 0)
+            .animation(.spring, value: soloSetGame.isGameComplete)
         }
-        .padding()
     }
 
     var cards: some View {

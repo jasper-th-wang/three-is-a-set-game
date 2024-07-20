@@ -11,6 +11,11 @@ struct SetGame {
 
     private(set) var dealtCards: [SetCard]
     private var deck: [SetCard]
+
+    var isGameComplete: Bool {
+        numberOfCardsInDeck == 0 && dealtCards.allSatisfy { $0.isSelected == true }
+    }
+
     var numberOfCardsInDeck: Int {
         deck.count
     }
@@ -50,10 +55,25 @@ struct SetGame {
         dealFromDeck(numberOfCards: SetGame.INITIAL_NUMBER_OF_CARDS)
     }
 
+    init(test: Bool) {
+        deck = SetGame.generateTestDeck()
+        dealtCards = []
+        numberOfSetsMatched = 0
+        dealFromDeck(numberOfCards: 3)
+    }
+
     static func generateNewShuffledDeck() -> [SetCard] {
         return SetCard.generatePermutations().map { permutation in
             SetCard(color: permutation.0, shape: permutation.1, frequency: permutation.2, shade: permutation.3)
         }.shuffled()
+    }
+
+    static func generateTestDeck() -> [SetCard] {
+        return [
+            SetCard(color: .green, shape: .diamond, frequency: .one, shade: .open),
+            SetCard(color: .green, shape: .diamond, frequency: .two, shade: .open),
+            SetCard(color: .green, shape: .diamond, frequency: .three, shade: .open),
+        ]
     }
 
     mutating func chooseCard(_ newChosenCard: SetCard) {

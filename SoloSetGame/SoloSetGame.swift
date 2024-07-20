@@ -9,6 +9,10 @@ import Foundation
 
 class SoloSetGame: ObservableObject {
     @Published private var game: SetGame
+    var isGameComplete: Bool {
+        game.isGameComplete
+    }
+
     var dealtCards: [SetCard] {
         game.dealtCards
     }
@@ -31,6 +35,10 @@ class SoloSetGame: ObservableObject {
 
     init() {
         game = SoloSetGame.createSetGame()
+    }
+
+    init(test: Bool) {
+        game = SetGame(test: true)
     }
 
     // INTENT:
