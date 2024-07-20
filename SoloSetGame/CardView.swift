@@ -14,21 +14,22 @@ struct CardView: View, RenderableSetCard {
     var body: some View {
         GeometryReader { geometry in
             let shapeAspectRatio = geometry.size.width / geometry.size.height * 3
+            let shapeStrokeWidth = geometry.size.width * 0.1
 
             ZStack {
                 RoundedRectangle(cornerRadius: 12)
                     .stroke(.blue, lineWidth: 2)
-                    .fill(card.isSelected ? selectedColor.opacity(0.4) : .white)
-                VStack(spacing: 20) {
+                    .fill(card.isSelected ? selectedColor.opacity(0.2) : .white)
+                VStack(spacing: geometry.size.width * 0.2) {
                     ForEach(0 ..< renderFrequency(), id: \.self) { _ in
                         renderShape()
                             .fill(renderColor().opacity(renderShadeAsOpacity()))
-                            .stroke(renderColor(), lineWidth: 10)
+                            .stroke(renderColor(), lineWidth: shapeStrokeWidth)
                             .aspectRatio(shapeAspectRatio, contentMode: .fit)
                     }
                 }
-                .padding(.horizontal, 15)
-                .padding(.vertical, 10)
+                .padding(.horizontal, geometry.size.width * 0.2)
+                .padding(.vertical, geometry.size.width * 0.15)
             }
         }
     }
@@ -95,4 +96,10 @@ protocol RenderableSetCard {
 #Preview("Selected Card") {
     CardView(card: SetCard(color: .red, shape: .oval, frequency: .one, shade: .open, isSelected: true), selectedColor: .yellow)
         .aspectRatio(2 / 3, contentMode: .fit)
+}
+
+#Preview("Small Card") {
+    CardView(card: SetCard(color: .red, shape: .oval, frequency: .one, shade: .open, isSelected: false), selectedColor: .yellow)
+        .aspectRatio(2 / 3, contentMode: .fit)
+        .frame(width: 60, height: 60)
 }
