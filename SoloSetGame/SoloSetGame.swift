@@ -13,6 +13,14 @@ class SoloSetGame: ObservableObject {
         game.dealtCards
     }
 
+    var numberOfCardsInDeck: Int {
+        game.numberOfCardsInDeck
+    }
+
+    var numberOfSetsFound: Int {
+        game.numberOfSetsMatched
+    }
+
     var matchStatus: MatchStatus {
         game.matchStatus
     }

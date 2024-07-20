@@ -17,12 +17,12 @@ struct SoloSetGameView: View {
             HStack {
                 Button(action: soloSetGame.dealThreeCards, label: {
                     Text("Deal 3 Cards")
-                })
+                }).disabled(soloSetGame.numberOfCardsInDeck == 0)
                 Button(action: soloSetGame.startNewGame, label: {
                     Text("New Game")
                 })
-                Text("Number of Sets Found: \(soloSetGame.getNumberOfSetsFound())")
-                Text("Number of Cards Left: \(soloSetGame.getNumberOfCardsInDeck())")
+                Text("Number of Sets Found: \(soloSetGame.numberOfSetsFound)")
+                Text("Number of Cards Left: \(soloSetGame.numberOfCardsInDeck)")
             }
         }
         .padding()
