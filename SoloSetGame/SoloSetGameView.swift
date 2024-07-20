@@ -13,6 +13,7 @@ struct SoloSetGameView: View {
         VStack {
             Text(soloSetGame.matchStatus.renderStatusMessage())
             cards
+                .animation(.default, value: soloSetGame.dealtCards)
             HStack {
                 Button(action: soloSetGame.dealThreeCards, label: {
                     Text("Deal 3 Cards")
