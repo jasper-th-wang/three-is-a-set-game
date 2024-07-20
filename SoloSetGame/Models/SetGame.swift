@@ -71,6 +71,13 @@ struct SetGame {
         }
     }
 
+    mutating func dealThreeCards() {
+        if matchStatus == .match {
+            dealtCards.removeAll { $0.isSelected == true }
+        }
+        dealFromDeck(numberOfCards: 3)
+    }
+
     mutating func dealFromDeck(numberOfCards numberRequested: Int) {
         guard numberRequested > 0 else { return }
         let numberToDeal = min(numberRequested, deck.count)

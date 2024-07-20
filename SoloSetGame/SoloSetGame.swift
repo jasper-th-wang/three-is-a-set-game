@@ -39,7 +39,7 @@ class SoloSetGame: ObservableObject {
     }
 
     func dealThreeCards() {
-        game.dealFromDeck(numberOfCards: 3)
+        game.dealThreeCards()
     }
 
     func startNewGame() {
