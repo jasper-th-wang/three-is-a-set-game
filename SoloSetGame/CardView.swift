@@ -64,17 +64,6 @@ struct CardView: View, RenderableSetCard {
         }
     }
 
-    func renderShadeAsOpacity() -> CGFloat {
-        switch card.shade {
-        case .open:
-            return 0
-        case .solid:
-            return 1
-        case .striped:
-            return 0.5
-        }
-    }
-
     func renderFrequency() -> Int {
         return card.frequency.rawValue
     }
@@ -83,7 +72,6 @@ struct CardView: View, RenderableSetCard {
 protocol RenderableSetCard {
     func renderShape() -> AnyShape
     func renderColor() -> Color
-    func renderShadeAsOpacity() -> CGFloat
     func renderFrequency() -> Int
 }
 
