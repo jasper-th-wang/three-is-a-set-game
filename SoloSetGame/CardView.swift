@@ -14,7 +14,7 @@ struct CardView: View, RenderableSetCard {
     var body: some View {
         GeometryReader { geometry in
             let shapeAspectRatio = geometry.size.width / geometry.size.height * 3
-            let shapeStrokeWidth = geometry.size.width * 0.1
+            let shapeStrokeWidth = geometry.size.width * 0.05
 
             ZStack {
                 RoundedRectangle(cornerRadius: 12)
@@ -22,10 +22,18 @@ struct CardView: View, RenderableSetCard {
                     .fill(card.isSelected ? selectedColor.opacity(0.2) : .white)
                 VStack(spacing: geometry.size.width * 0.2) {
                     ForEach(0 ..< renderFrequency(), id: \.self) { _ in
-                        renderShape()
-                            .fill(renderColor().opacity(renderShadeAsOpacity()))
-                            .stroke(renderColor(), lineWidth: shapeStrokeWidth)
-                            .aspectRatio(shapeAspectRatio, contentMode: .fit)
+                        ZStack {
+                            let shape = renderShape()
+                            if card.shade == .striped {
+                                Stripes()
+                                    .stroke(renderColor(), lineWidth: shapeStrokeWidth / 1.5)
+                                    .clipShape(shape)
+                            }
+                            shape
+                                .fill(renderColor().opacity(card.shade == .solid ? 1 : 0))
+                                .stroke(renderColor(), lineWidth: shapeStrokeWidth)
+                        }
+                        .aspectRatio(shapeAspectRatio, contentMode: .fit)
                     }
                 }
                 .padding(.horizontal, geometry.size.width * 0.2)
