@@ -32,3 +32,10 @@ struct Oval: Shape {
         return path
     }
 }
+
+#Preview {
+    VStack {
+        Oval()
+    }
+    .frame(width: 200, height: 200)
+}

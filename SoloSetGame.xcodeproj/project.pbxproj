@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		EC462B602C38A6F800F3A676 /* Oval.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC462B5F2C38A6F800F3A676 /* Oval.swift */; };
 		EC462B622C38A71700F3A676 /* Diamond.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC462B612C38A71700F3A676 /* Diamond.swift */; };
 		EC6F23C52C37616C00412113 /* SoloSetGameApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6F23C42C37616C00412113 /* SoloSetGameApp.swift */; };
 		EC6F23C72C37616C00412113 /* SoloSetGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6F23C62C37616C00412113 /* SoloSetGameView.swift */; };
@@ -23,7 +22,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		EC462B5F2C38A6F800F3A676 /* Oval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Oval.swift; sourceTree = "<group>"; };
 		EC462B612C38A71700F3A676 /* Diamond.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diamond.swift; sourceTree = "<group>"; };
 		EC6F23C12C37616C00412113 /* SoloSetGame.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SoloSetGame.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC6F23C42C37616C00412113 /* SoloSetGameApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloSetGameApp.swift; sourceTree = "<group>"; };
@@ -53,7 +51,6 @@
 		EC462B5E2C38A6D600F3A676 /* Shapes */ = {
 			isa = PBXGroup;
 			children = (
-				EC462B5F2C38A6F800F3A676 /* Oval.swift */,
 				EC462B612C38A71700F3A676 /* Diamond.swift */,
 			);
 			path = Shapes;
@@ -190,7 +187,6 @@
 				EC6F23D62C37628B00412113 /* SetCard.swift in Sources */,
 				EC462B622C38A71700F3A676 /* Diamond.swift in Sources */,
 				EC6F23D42C3761A500412113 /* SetGame.swift in Sources */,
-				EC462B602C38A6F800F3A676 /* Oval.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

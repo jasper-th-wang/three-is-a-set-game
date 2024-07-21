@@ -41,7 +41,7 @@ struct CardView: View, RenderableSetCard {
         case .rectangle:
             return AnyShape(Rectangle())
         case .oval:
-            return AnyShape(Oval())
+            return AnyShape(Capsule())
         }
     }
 
