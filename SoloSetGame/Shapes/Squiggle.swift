@@ -14,7 +14,6 @@ struct Squiggle: Shape {
         let width = rect.width
         let height = rect.height
 
-        var topCurve = Path()
         path.move(to: CGPoint(x: width * 0.15, y: height * 0.25))
         path.addCurve(to: CGPoint(x: width * 0.85, y: height * 0.1),
                       control1: CGPoint(x: width * 0.35, y: height * -0.3),

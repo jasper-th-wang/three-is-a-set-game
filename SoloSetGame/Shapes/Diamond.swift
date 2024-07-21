@@ -36,6 +36,8 @@ struct Diamond: Shape {
 #Preview {
     VStack {
         Diamond()
+            .fill(.green.opacity(0.5))
+            .stroke(.green, lineWidth: 20)
     }
     .frame(width: 300, height: 200)
 }
