@@ -32,3 +32,10 @@ struct Diamond: Shape {
         return path
     }
 }
+
+#Preview {
+    VStack {
+        Diamond()
+    }
+    .frame(width: 300, height: 200)
+}
