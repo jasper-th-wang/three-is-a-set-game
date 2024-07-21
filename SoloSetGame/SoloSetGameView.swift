@@ -76,6 +76,10 @@ private extension MatchStatus {
     }
 }
 
-#Preview {
+#Preview("Regular Game") {
     SoloSetGameView(soloSetGame: SoloSetGame())
+}
+
+#Preview("Test End Game") {
+    SoloSetGameView(soloSetGame: SoloSetGame(test: true))
 }
