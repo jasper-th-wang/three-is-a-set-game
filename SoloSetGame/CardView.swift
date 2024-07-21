@@ -38,8 +38,8 @@ struct CardView: View, RenderableSetCard {
         switch card.shape {
         case .diamond:
             return AnyShape(Diamond())
-        case .rectangle:
-            return AnyShape(Rectangle())
+        case .squiggle:
+            return AnyShape(Squiggle())
         case .oval:
             return AnyShape(Capsule())
         }
@@ -83,7 +83,7 @@ protocol RenderableSetCard {
     let cards = [
         SetCard(color: .red, shape: .oval, frequency: .one, shade: .open),
         SetCard(color: .green, shape: .diamond, frequency: .two, shade: .solid),
-        SetCard(color: .blue, shape: .rectangle, frequency: .three, shade: .striped)
+        SetCard(color: .blue, shape: .squiggle, frequency: .three, shade: .striped)
     ]
     return VStack {
         ForEach(cards) { card in

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		EC2608782C4D815300B1C0C6 /* Squiggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC2608772C4D815300B1C0C6 /* Squiggle.swift */; };
 		EC462B622C38A71700F3A676 /* Diamond.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC462B612C38A71700F3A676 /* Diamond.swift */; };
 		EC6F23C52C37616C00412113 /* SoloSetGameApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6F23C42C37616C00412113 /* SoloSetGameApp.swift */; };
 		EC6F23C72C37616C00412113 /* SoloSetGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6F23C62C37616C00412113 /* SoloSetGameView.swift */; };
@@ -22,6 +23,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		EC2608772C4D815300B1C0C6 /* Squiggle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Squiggle.swift; sourceTree = "<group>"; };
 		EC462B612C38A71700F3A676 /* Diamond.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diamond.swift; sourceTree = "<group>"; };
 		EC6F23C12C37616C00412113 /* SoloSetGame.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SoloSetGame.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC6F23C42C37616C00412113 /* SoloSetGameApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloSetGameApp.swift; sourceTree = "<group>"; };
@@ -52,6 +54,7 @@
 			isa = PBXGroup;
 			children = (
 				EC462B612C38A71700F3A676 /* Diamond.swift */,
+				EC2608772C4D815300B1C0C6 /* Squiggle.swift */,
 			);
 			path = Shapes;
 			sourceTree = "<group>";
@@ -177,6 +180,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC2608782C4D815300B1C0C6 /* Squiggle.swift in Sources */,
 				ECBC5AF02C389847005704B0 /* CardView.swift in Sources */,
 				ECBC5AEC2C386CCD005704B0 /* SoloSetGame.swift in Sources */,
 				EC6F23C72C37616C00412113 /* SoloSetGameView.swift in Sources */,
