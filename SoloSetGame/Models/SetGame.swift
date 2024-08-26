@@ -26,12 +26,10 @@ struct SetGame {
 
     var numberOfSetsMatched: Int
 
-    var matchStatus: MatchStatus {
-        guard selectedCards.count == 3 else { return .nomatch }
-
+    private func getMatchStatus(of cards: [SetCard]) -> MatchStatus {
         let attributes = ["color", "shape", "frequency", "shade"]
         var attributesDict = attributes.reduce(into: [String: Set<String>]()) { $0[$1] = Set<String>() }
-        for card in selectedCards {
+        for card in cards {
             attributesDict["color"]?.insert(card.color.rawValue)
             attributesDict["shape"]?.insert(card.shape.rawValue)
             attributesDict["frequency"]?.insert(String(card.frequency.rawValue))
@@ -46,6 +44,12 @@ struct SetGame {
             // If the attributes are all different -> the value will be 3
             return .match
         }
+    }
+
+    var matchStatus: MatchStatus {
+        guard selectedCards.count == 3 else { return .nomatch }
+
+        return getMatchStatus(of: selectedCards)
     }
 
     init() {
