@@ -4,6 +4,7 @@
 //
 //  Created by Jasper Wang on 2024-07-04.
 //
+import Algorithms
 import Foundation
 
 struct SetGame {
@@ -13,7 +14,30 @@ struct SetGame {
     private var deck: [SetCard]
 
     var isGameComplete: Bool {
-        numberOfCardsInDeck == 0 && dealtCards.allSatisfy { $0.isSelected == true }
+        if numberOfCardsInDeck == 0 {
+            if dealtCards.count == 3 {
+                return !validSetExists || dealtCards.allSatisfy { $0.isSelected == true }
+            }
+
+            return !validSetExists
+//            } else {
+//                return !validSetExists
+//            }
+        } else {
+            return false
+        }
+//        numberOfCardsInDeck == 0 && dealtCards.allSatisfy { $0.isSelected == true }
+        // or dealtCards.count <= 12 && !validSetExists
+    }
+
+    var validSetExists: Bool {
+        for combo in dealtCards.combinations(ofCount: 3) {
+            print(combo)
+            if getMatchStatus(of: combo) == .match {
+                return true
+            }
+        }
+        return false
     }
 
     var numberOfCardsInDeck: Int {
@@ -27,6 +51,8 @@ struct SetGame {
     var numberOfSetsMatched: Int
 
     private func getMatchStatus(of cards: [SetCard]) -> MatchStatus {
+        guard cards.count == 3 else { return .nomatch }
+
         let attributes = ["color", "shape", "frequency", "shade"]
         var attributesDict = attributes.reduce(into: [String: Set<String>]()) { $0[$1] = Set<String>() }
         for card in cards {
@@ -47,9 +73,7 @@ struct SetGame {
     }
 
     var matchStatus: MatchStatus {
-        guard selectedCards.count == 3 else { return .nomatch }
-
-        return getMatchStatus(of: selectedCards)
+        getMatchStatus(of: selectedCards)
     }
 
     init() {
@@ -59,8 +83,8 @@ struct SetGame {
         dealFromDeck(numberOfCards: SetGame.INITIAL_NUMBER_OF_CARDS)
     }
 
-    init(test: Bool) {
-        deck = SetGame.generateTestDeck()
+    init(test: Bool, testCase: TestDeck) {
+        deck = SetGame.generateTestDeck(testCase)
         dealtCards = []
         numberOfSetsMatched = 0
         dealFromDeck(numberOfCards: 3)
@@ -72,12 +96,32 @@ struct SetGame {
         }.shuffled()
     }
 
-    static func generateTestDeck() -> [SetCard] {
-        return [
-            SetCard(color: .green, shape: .diamond, frequency: .one, shade: .open),
-            SetCard(color: .green, shape: .diamond, frequency: .two, shade: .open),
-            SetCard(color: .green, shape: .diamond, frequency: .three, shade: .open),
-        ]
+    enum TestDeck {
+        case threeCards, noSetExistsThreeCards, noSetExistsFourCards
+    }
+
+    static func generateTestDeck(_ testCase: TestDeck) -> [SetCard] {
+        switch testCase {
+        case .threeCards:
+            return [
+                SetCard(color: .green, shape: .diamond, frequency: .one, shade: .open),
+                SetCard(color: .green, shape: .diamond, frequency: .two, shade: .open),
+                SetCard(color: .green, shape: .diamond, frequency: .three, shade: .open),
+            ]
+        case .noSetExistsThreeCards:
+            return [
+                SetCard(color: .blue, shape: .diamond, frequency: .one, shade: .open),
+                SetCard(color: .green, shape: .diamond, frequency: .two, shade: .open),
+                SetCard(color: .green, shape: .diamond, frequency: .three, shade: .open),
+            ]
+        case .noSetExistsFourCards:
+            return [
+                SetCard(color: .blue, shape: .diamond, frequency: .one, shade: .open),
+                SetCard(color: .green, shape: .diamond, frequency: .two, shade: .open),
+                SetCard(color: .green, shape: .diamond, frequency: .three, shade: .open),
+                SetCard(color: .red, shape: .diamond, frequency: .three, shade: .open),
+            ]
+        }
     }
 
     mutating func chooseCard(_ newChosenCard: SetCard) {
@@ -93,6 +137,9 @@ struct SetGame {
         case .nomatch:
             toggleCard(newChosenCard)
         }
+
+        // TODO: TEST AND REMOVE
+        print(validSetExists)
     }
 
     mutating func dealThreeCards() {

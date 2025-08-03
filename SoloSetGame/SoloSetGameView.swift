@@ -80,6 +80,14 @@ private extension MatchStatus {
     SoloSetGameView(soloSetGame: SoloSetGame())
 }
 
-#Preview("Test End Game") {
-    SoloSetGameView(soloSetGame: SoloSetGame(test: true))
+#Preview("Test End Game 3 Cards") {
+    SoloSetGameView(soloSetGame: SoloSetGame(test: true, testCase: SetGame.TestDeck.threeCards))
+}
+
+#Preview("Test End Game No Set Exists 3 Cards") {
+    SoloSetGameView(soloSetGame: SoloSetGame(test: true, testCase: SetGame.TestDeck.noSetExistsThreeCards))
+}
+
+#Preview("Test End Game No Set Exists 4 Cards") {
+    SoloSetGameView(soloSetGame: SoloSetGame(test: true, testCase: SetGame.TestDeck.noSetExistsFourCards))
 }

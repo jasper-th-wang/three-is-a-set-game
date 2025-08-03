@@ -37,8 +37,8 @@ class SoloSetGame: ObservableObject {
         game = SoloSetGame.createSetGame()
     }
 
-    init(test: Bool) {
-        game = SetGame(test: true)
+    init(test: Bool, testCase: SetGame.TestDeck) {
+        game = SetGame(test: true, testCase: testCase)
     }
 
     // INTENT:

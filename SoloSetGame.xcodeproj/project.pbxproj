@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		EC2608782C4D815300B1C0C6 /* Squiggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC2608772C4D815300B1C0C6 /* Squiggle.swift */; };
 		EC26087A2C4DA8CE00B1C0C6 /* Stripes.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC2608792C4DA8CE00B1C0C6 /* Stripes.swift */; };
+		EC45372D2C7C0D180031DFBE /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = EC45372C2C7C0D180031DFBE /* Algorithms */; };
 		EC462B622C38A71700F3A676 /* Diamond.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC462B612C38A71700F3A676 /* Diamond.swift */; };
 		EC6F23C52C37616C00412113 /* SoloSetGameApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6F23C42C37616C00412113 /* SoloSetGameApp.swift */; };
 		EC6F23C72C37616C00412113 /* SoloSetGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6F23C62C37616C00412113 /* SoloSetGameView.swift */; };
@@ -46,6 +47,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC45372D2C7C0D180031DFBE /* Algorithms in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -129,6 +131,9 @@
 			dependencies = (
 			);
 			name = SoloSetGame;
+			packageProductDependencies = (
+				EC45372C2C7C0D180031DFBE /* Algorithms */,
+			);
 			productName = SoloSetGame;
 			productReference = EC6F23C12C37616C00412113 /* SoloSetGame.app */;
 			productType = "com.apple.product-type.application";
@@ -157,6 +162,9 @@
 				Base,
 			);
 			mainGroup = EC6F23B82C37616C00412113;
+			packageReferences = (
+				EC45372B2C7C0D180031DFBE /* XCRemoteSwiftPackageReference "swift-algorithms" */,
+			);
 			productRefGroup = EC6F23C22C37616C00412113 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -400,6 +408,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		EC45372B2C7C0D180031DFBE /* XCRemoteSwiftPackageReference "swift-algorithms" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-algorithms.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		EC45372C2C7C0D180031DFBE /* Algorithms */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EC45372B2C7C0D180031DFBE /* XCRemoteSwiftPackageReference "swift-algorithms" */;
+			productName = Algorithms;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = EC6F23B92C37616C00412113 /* Project object */;
 }
